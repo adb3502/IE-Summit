@@ -11,23 +11,19 @@
 <style>
   :root {
     --bg: #f5f1ea;
-    --bg-2: #efe9df;
     --surface: #fffdf9;
     --ink: #2a2630;
     --ink-soft: #4f4857;
     --display: #3C124D;
     --muted: #7a7380;
     --line: rgba(60,18,77,.12);
-    --line-2: rgba(60,18,77,.08);
     --accent: #178f88;
     --accent-deep: #0e6b66;
-    --accent-2: #a23b6c;
     --dark: #190a24;
     --dark-2: #241032;
   }
   * { box-sizing: border-box; }
   html, body { margin: 0; }
-  html { scroll-behavior: smooth; }
   body {
     background: var(--bg); color: var(--ink);
     font-family: "Spectral", Georgia, serif; font-size: 17px; line-height: 1.6;
@@ -41,69 +37,106 @@
     content: ""; position: absolute; inset: 0;
     background-image: url("../assets/stories/gillray.jpg");
     background-size: cover; background-position: center 30%;
-    opacity: .22; filter: saturate(.85);
+    opacity: .2;
   }
   .hero::after {
     content: ""; position: absolute; inset: 0;
-    background: radial-gradient(120% 90% at 20% 0%, rgba(25,10,36,.3), rgba(25,10,36,.92) 70%);
+    background: radial-gradient(120% 90% at 20% 0%, rgba(25,10,36,.32), rgba(25,10,36,.93) 70%);
   }
-  .hero-inner { position: relative; z-index: 1; max-width: 920px; margin: 0 auto; padding: 22px 20px 64px; }
-  .back { font-family: "Inter", sans-serif; font-size: 13px; font-weight: 600; letter-spacing: .02em; color: #cdbfe0; text-decoration: none; }
+  .hero-inner { position: relative; z-index: 1; max-width: 1060px; margin: 0 auto; padding: 20px 20px 36px; }
+  .back { font-family: "Inter", sans-serif; font-size: 13px; font-weight: 600; color: #cdbfe0; text-decoration: none; }
   .back:hover { color: #fff; }
-  .kicker { font-family: "Inter", sans-serif; font-size: 12px; font-weight: 600; letter-spacing: .22em; text-transform: uppercase; color: #6fe3dc; margin: 56px 0 0; }
-  .hero h1 { font-family: "Fraunces", serif; font-weight: 600; font-size: clamp(38px, 7vw, 68px); line-height: 1.02; letter-spacing: -0.02em; margin: 14px 0 0; max-width: 16ch; }
+  .kicker { font-family: "Inter", sans-serif; font-size: 11.5px; font-weight: 600; letter-spacing: .22em; text-transform: uppercase; color: #6fe3dc; margin: 34px 0 0; }
+  .hero h1 { font-family: "Fraunces", serif; font-weight: 600; font-size: clamp(34px, 6vw, 56px); line-height: 1.04; letter-spacing: -0.02em; margin: 12px 0 0; max-width: 18ch; }
   .hero h1 em { font-style: italic; color: #e9b8d0; }
-  .lede { font-size: clamp(17px, 2.2vw, 20px); color: #d8cfe2; max-width: 56ch; margin: 22px 0 0; }
-  .meta-row { font-family: "Inter", sans-serif; font-size: 12.5px; letter-spacing: .06em; color: #b7a9c6; margin-top: 26px; display: flex; flex-wrap: wrap; gap: 8px 18px; }
-  .meta-row span { white-space: nowrap; }
+  .lede { font-size: clamp(16px, 2vw, 19px); color: #d8cfe2; max-width: 58ch; margin: 18px 0 0; }
 
-  /* ---------- Feed ---------- */
-  main { max-width: 920px; margin: 0 auto; padding: 0 20px; }
-  .stories { display: grid; gap: 30px; margin: -36px 0 0; position: relative; z-index: 2; }
-  article.story {
-    background: var(--surface); border: 1px solid var(--line);
-    border-radius: 18px; overflow: hidden;
-    box-shadow: 0 1px 2px rgba(60,18,77,.04), 0 24px 48px -32px rgba(60,18,77,.4);
-    display: grid; grid-template-columns: 1fr;
+  /* ---------- Filters ---------- */
+  .filters { position: sticky; top: 0; z-index: 20; background: rgba(245,241,234,.92); backdrop-filter: blur(10px); border-bottom: 1px solid var(--line); }
+  .filters-inner { max-width: 1060px; margin: 0 auto; padding: 12px 20px; display: flex; gap: 8px; overflow-x: auto; scrollbar-width: none; }
+  .filters-inner::-webkit-scrollbar { display: none; }
+  .chip {
+    font-family: "Inter", sans-serif; font-size: 12.5px; font-weight: 600; white-space: nowrap;
+    padding: 8px 15px; border-radius: 999px; border: 1px solid var(--line);
+    background: var(--surface); color: var(--ink-soft); cursor: pointer; transition: all .18s;
   }
-  @media (min-width: 720px) {
-    article.story { grid-template-columns: 1fr 1fr; align-items: stretch; }
-    article.story.flip .fig-wrap { order: 2; }
+  .chip:hover { border-color: var(--accent); color: var(--accent-deep); }
+  .chip[aria-pressed="true"] { background: var(--display); border-color: var(--display); color: #fff; }
+
+  /* ---------- Tiles ---------- */
+  main { max-width: 1060px; margin: 0 auto; padding: 24px 20px 0; }
+  .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(165px, 1fr)); gap: 14px; }
+  @media (min-width: 700px) { .grid { grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 18px; } }
+  .tile {
+    position: relative; display: block; padding: 0; border: 0; cursor: pointer;
+    aspect-ratio: 3 / 4; border-radius: 14px; overflow: hidden; background: var(--dark-2);
+    text-align: left; font: inherit; color: #fff;
+    box-shadow: 0 1px 2px rgba(60,18,77,.06), 0 14px 30px -22px rgba(60,18,77,.5);
+    transition: transform .22s ease, box-shadow .22s ease;
   }
-  .fig-wrap { position: relative; background: var(--dark-2); min-height: 240px; }
-  .fig-wrap img { width: 100%; height: 100%; min-height: 240px; object-fit: cover; display: block; }
-  .credit {
-    position: absolute; left: 0; right: 0; bottom: 0;
-    font-family: "Inter", sans-serif; font-size: 10.5px; letter-spacing: .02em; color: rgba(255,255,255,.82);
-    padding: 16px 12px 7px; background: linear-gradient(transparent, rgba(0,0,0,.55));
-    text-align: right;
+  .tile:hover, .tile:focus-visible { transform: translateY(-4px); box-shadow: 0 2px 4px rgba(60,18,77,.08), 0 22px 40px -22px rgba(60,18,77,.6); outline: none; }
+  .tile:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
+  .tile img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transition: transform .4s ease; }
+  .tile:hover img { transform: scale(1.05); }
+  .tile .veil { position: absolute; inset: 0; background: linear-gradient(to top, rgba(10,4,16,.92) 8%, rgba(10,4,16,.55) 42%, rgba(10,4,16,.12) 72%); }
+  .tile .tx { position: absolute; inset: auto 0 0 0; padding: 12px 13px 13px; }
+  .tile .fig { font-family: "Fraunces", serif; font-weight: 600; font-size: 25px; line-height: 1; color: #6fe3dc; letter-spacing: -0.01em; display: block; }
+  .tile .fig sup { font-size: .5em; }
+  .tile .tt { font-family: "Fraunces", serif; font-weight: 600; font-size: 15px; line-height: 1.25; margin-top: 6px; display: block; }
+  .tile .er { font-family: "Inter", sans-serif; font-size: 9.5px; font-weight: 600; letter-spacing: .14em; text-transform: uppercase; color: rgba(255,255,255,.72); margin-top: 7px; display: block; }
+  .tile.hide { display: none; }
+
+  /* ---------- Reader dialog ---------- */
+  dialog {
+    width: min(660px, calc(100vw - 24px)); max-height: 88vh; padding: 0; border: 0;
+    border-radius: 18px; background: var(--surface); color: var(--ink); overflow: hidden;
+    box-shadow: 0 30px 70px -20px rgba(25,10,36,.6);
   }
-  .body { padding: 26px 28px 28px; display: flex; flex-direction: column; }
-  .overline { display: flex; align-items: baseline; gap: 12px; flex-wrap: wrap; }
-  .fig { font-family: "Fraunces", serif; font-weight: 600; font-size: 40px; line-height: 1; color: var(--accent-deep); letter-spacing: -0.02em; }
-  .fig sup { font-size: .46em; }
-  .era { font-family: "Inter", sans-serif; font-size: 10.5px; font-weight: 600; letter-spacing: .16em; text-transform: uppercase; color: var(--muted); border: 1px solid var(--line); border-radius: 999px; padding: 4px 11px; }
-  h2 { font-family: "Fraunces", serif; font-weight: 600; font-size: 24px; line-height: 1.2; letter-spacing: -0.01em; color: var(--display); margin: 14px 0 10px; }
-  .body p { margin: 0 0 12px; color: var(--ink-soft); font-size: 16px; line-height: 1.62; }
-  .body p:last-of-type { margin-bottom: 0; }
+  dialog::backdrop { background: rgba(25,10,36,.72); backdrop-filter: blur(3px); }
+  .d-scroll { overflow-y: auto; max-height: 88vh; }
+  .d-fig { position: relative; background: var(--dark-2); }
+  .d-fig img { width: 100%; max-height: 300px; object-fit: cover; display: block; }
+  .d-credit {
+    position: absolute; left: 0; right: 0; bottom: 0; text-align: right;
+    font-family: "Inter", sans-serif; font-size: 10.5px; color: rgba(255,255,255,.85);
+    padding: 20px 12px 7px; background: linear-gradient(transparent, rgba(0,0,0,.6));
+  }
+  .d-close {
+    position: absolute; top: 10px; right: 10px; z-index: 3;
+    width: 34px; height: 34px; border-radius: 50%; border: 0; cursor: pointer;
+    background: rgba(10,4,16,.6); color: #fff; font-size: 19px; line-height: 1;
+    display: grid; place-items: center; backdrop-filter: blur(4px);
+  }
+  .d-close:hover { background: rgba(10,4,16,.85); }
+  .d-body { padding: 22px 26px 24px; }
+  .d-over { display: flex; align-items: baseline; gap: 12px; flex-wrap: wrap; }
+  .d-over .fig { font-family: "Fraunces", serif; font-weight: 600; font-size: 38px; line-height: 1; color: var(--accent-deep); }
+  .d-over .fig sup { font-size: .46em; }
+  .d-over .era { font-family: "Inter", sans-serif; font-size: 10.5px; font-weight: 600; letter-spacing: .16em; text-transform: uppercase; color: var(--muted); border: 1px solid var(--line); border-radius: 999px; padding: 4px 11px; }
+  .d-body h2 { font-family: "Fraunces", serif; font-weight: 600; font-size: 23px; line-height: 1.2; color: var(--display); margin: 13px 0 10px; }
+  .d-body p { margin: 0 0 12px; color: var(--ink-soft); font-size: 16px; line-height: 1.62; }
   .insight {
     font-family: "Inter", sans-serif; font-size: 14px; line-height: 1.5; color: var(--ink);
     border-left: 3px solid var(--accent); background: rgba(23,143,136,.06);
-    padding: 11px 14px; border-radius: 0 8px 8px 0; margin: 4px 0 14px;
+    padding: 11px 14px; border-radius: 0 8px 8px 0; margin: 2px 0 14px;
   }
   .insight b { color: var(--accent-deep); }
   .hear {
-    margin-top: auto; align-self: flex-start;
-    font-family: "Inter", sans-serif; font-size: 12.5px; font-weight: 600; letter-spacing: .01em;
+    display: inline-block; font-family: "Inter", sans-serif; font-size: 12.5px; font-weight: 600;
     color: var(--accent-deep); background: rgba(23,143,136,.1); border-radius: 999px;
-    padding: 7px 14px; text-decoration: none; transition: background .2s;
+    padding: 7px 14px; text-decoration: none;
   }
   .hear:hover { background: rgba(23,143,136,.18); }
-  .hear .ar { transition: transform .2s; display: inline-block; }
-  .hear:hover .ar { transform: translateX(3px); }
+  .d-nav { display: flex; justify-content: space-between; gap: 10px; border-top: 1px solid var(--line); padding: 12px 18px; background: rgba(60,18,77,.025); }
+  .d-nav button {
+    font-family: "Inter", sans-serif; font-size: 12.5px; font-weight: 600; cursor: pointer;
+    background: none; border: 1px solid var(--line); border-radius: 999px; padding: 7px 14px; color: var(--ink-soft);
+  }
+  .d-nav button:hover:not(:disabled) { border-color: var(--accent); color: var(--accent-deep); }
+  .d-nav button:disabled { opacity: .35; cursor: default; }
 
   /* ---------- Footer ---------- */
-  footer { max-width: 920px; margin: 48px auto 0; padding: 28px 20px 56px; border-top: 1px solid var(--line); }
+  footer { max-width: 1060px; margin: 40px auto 0; padding: 26px 20px 52px; border-top: 1px solid var(--line); }
   .foot-note { font-family: "Inter", sans-serif; font-size: 12.5px; color: var(--muted); line-height: 1.7; }
   details { margin-top: 14px; }
   summary { font-family: "Inter", sans-serif; font-size: 12.5px; font-weight: 600; color: var(--accent-deep); cursor: pointer; }
@@ -118,127 +151,210 @@
     <a class="back" href="../links/">← Links</a>
     <p class="kicker">Immunoengineering Summit 2026</p>
     <h1>The field, told in <em>moments</em></h1>
-    <p class="lede">From a milkmaid's rash to engineered T cells and self-amplifying mRNA — the history and the frontier of teaching the immune system new tricks. Many of these threads run straight into a talk at this meeting.</p>
-    <div class="meta-row label">
-      <span>Indian Institute of Science, Bengaluru</span>
-      <span>·</span>
-      <span>10–12 December 2026</span>
-    </div>
+    <p class="lede">From a milkmaid's rash to engineered T cells and self-amplifying mRNA. Tap any tile to read the story — many run straight into a talk at this meeting.</p>
   </div>
 </header>
 
+<nav class="filters" aria-label="Filter stories">
+  <div class="filters-inner" id="chips"></div>
+</nav>
+
 <main>
-  <div class="stories" id="feed"></div>
+  <div class="grid" id="grid"></div>
 </main>
+
+<dialog id="dlg" aria-label="Story">
+  <div class="d-scroll">
+    <div class="d-fig">
+      <button class="d-close" id="dClose" aria-label="Close">✕</button>
+      <img id="dImg" src="" alt="" />
+      <div class="d-credit label" id="dCredit"></div>
+    </div>
+    <div class="d-body">
+      <div class="d-over"><span class="fig" id="dFig"></span><span class="era label" id="dEra"></span></div>
+      <h2 id="dTitle"></h2>
+      <div id="dText"></div>
+      <div class="insight" id="dInsight"></div>
+      <a class="hear" id="dTalk" href="../#program"></a>
+    </div>
+  </div>
+  <div class="d-nav">
+    <button id="dPrev" type="button">← Previous</button>
+    <button id="dNext" type="button">Next →</button>
+  </div>
+</dialog>
 
 <footer>
   <p class="foot-note">Written for a specialist audience. Facts are drawn from the established literature; dates mark first reports or regulatory milestones, which sometimes trail the underlying science by years. Every image on this page is in the public domain (Public Domain Mark or CC0) or is a US-Government public-domain work — chiefly the Wellcome Collection and the US National Institutes of Health / NIAID.</p>
   <details>
-    <summary>Image credits & licences</summary>
+    <summary>Image credits &amp; licences</summary>
     <ul class="credits-list" id="credits"></ul>
   </details>
 </footer>
 
 <script>
   var S = [
-    { fig:"1796", era:"Vaccination", img:"jenner-painting.jpg", credit:"Hillemacher, 1884 · Wellcome Collection (PD)",
+    { fig:"1796", era:"Vaccination", cat:"Origins & vaccines", img:"jenner-painting.jpg", credit:"Hillemacher, 1884 · Wellcome Collection (PD)",
       title:"A milkmaid's rash became the first deliberate vaccine",
       body:["Edward Jenner noticed that dairymaids who had caught cowpox were spared smallpox. In 1796 he inoculated eight-year-old James Phipps with cowpox, then challenged him with smallpox. The boy stayed well. The word <i>vaccine</i> traces to <i>vacca</i>, Latin for cow."],
       insight:"<b>Mechanistically</b>, protection rests on cross-reactive immunity to conserved orthopoxvirus antigens. The modern vaccinia strain is genetically distinct from cowpox, and its true origin is still debated. Smallpox remains the only human disease ever eradicated — declared so in 1980." },
 
-    { fig:"1891", era:"Cancer immunotherapy", img:"macrophage.jpg", credit:"Colorized SEM · NIAID (public domain)", flip:true,
+    { fig:"1891", era:"Cancer immunotherapy", cat:"Origins & vaccines", img:"macrophage.jpg", credit:"Colorized SEM · NIAID (public domain)",
       title:"The surgeon who gave his patients a fever on purpose",
       body:["New York surgeon William Coley saw a sarcoma regress after a patient survived a severe streptococcal skin infection. He began injecting cancer patients with bacteria, later with heat-killed mixtures — \"Coley's toxins.\" Some tumours shrank."],
       insight:"<b>In today's language</b>, he was delivering PAMPs that drive innate activation — TLR engagement, IL-12 and IFN-γ — and occasionally an abscopal-like systemic response. The lineage runs directly to intratumoral TLR agonists and to BCG for bladder cancer." },
 
-    { fig:"1890s", era:"Antivenom", img:"cobra.jpg", credit:"Watercolour, 1782 · Wellcome Collection (PD)",
+    { fig:"1890s", era:"Antivenom", cat:"Antibodies", img:"cobra.jpg", credit:"Watercolour, 1782 · Wellcome Collection (PD)",
       title:"Antivenom is still, essentially, 1890s technology",
       body:["Albert Calmette produced the first antivenom by immunising animals with sub-lethal venom doses and harvesting their antibodies. Most antivenoms are still polyclonal equine F(ab′)₂ or IgG, raised in horses. India carries the world's heaviest burden — on the order of 58,000 snakebite deaths a year, 2000–2019."],
       insight:"<b>The open problems are immunological</b>: early anaphylaxis and serum sickness, weak neutralisation of small toxins, and poor coverage across species and geography. Recombinant human monoclonals and broadly-neutralising formats are the active frontier.",
       talk:{label:"Kartik Sunagar · Day 2, 14:50", href:"../#program"} },
 
-    { fig:"1975", era:"Monoclonal antibodies", img:"antibody-fc.jpg", credit:"Fc molecular model · Wellcome Collection (CC0)", flip:true,
+    { fig:"1975", era:"Monoclonal antibodies", cat:"Antibodies", img:"antibody-fc.jpg", credit:"Fc molecular model · Wellcome Collection (CC0)",
       title:"The breakthrough its inventors chose not to patent",
       body:["Georges Köhler and César Milstein fused antibody-secreting B cells with immortal myeloma cells, creating hybridomas that make one defined antibody indefinitely. They declined to patent it; they shared the 1984 Nobel Prize with Niels Jerne."],
       insight:"<b>The engineering since</b> runs murine → chimeric → humanised → fully human (phage display, transgenic mice), encoded in the <i>-ximab/-zumab/-umab</i> suffixes, plus Fc engineering to tune ADCC and FcRn-mediated half-life. Over a hundred are now approved." },
 
-    { fig:"10<sup>13</sup>", era:"Repertoire", img:"bcell.jpg", credit:"Illustration · NIAID (public domain)",
+    { fig:"10<sup>13</sup>", era:"Repertoire", cat:"Antibodies", img:"bcell.jpg", credit:"Illustration · NIAID (public domain)",
       title:"Your genome improvises antibodies it was never given",
       body:["B and T cells assemble receptors by cutting and rejoining V, D and J gene segments (RAG1/2), then scattering random bases at the joints (TdT). Germinal-centre somatic hypermutation (AID) then refines the best binders."],
       insight:"<b>The combinatorial plus junctional diversity</b> exceeds 10¹³ possible receptors — enough to recognise molecules that did not exist when you were born. Susumu Tonegawa won the 1987 Nobel Prize for uncovering the recombination." },
 
-    { fig:"15 kDa", era:"Nanobodies", img:"llama.jpg", credit:"Muybridge, 1887 · Wellcome Collection (PD)", flip:true,
+    { fig:"15 kDa", era:"Nanobodies", cat:"Antibodies", img:"llama.jpg", credit:"Muybridge, 1887 · Wellcome Collection (PD)",
       title:"Camelids make antibodies a tenth the usual size",
       body:["In 1993 a Brussels group reported that camels, llamas and alpacas make heavy-chain-only antibodies. Their isolated binding domain — the VHH, or nanobody — is about 15 kDa against ~150 kDa for a conventional IgG."],
       insight:"<b>Their small, convex paratope</b> reaches cryptic epitopes — enzyme active sites, GPCR pockets — that bulky antibodies cannot, which also makes them prized crystallisation chaperones. Caplacizumab became the first approved nanobody drug in 2018–19.",
       talk:{label:"Leo Hanke · Day 2, 11:30", href:"../#program"} },
 
-    { fig:"2018", era:"Checkpoint blockade", img:"tcell.jpg", credit:"Colorized SEM of a T cell · NIAID (public domain)",
+    { fig:"2018", era:"Checkpoint blockade", cat:"T cells", img:"tcell.jpg", credit:"Colorized SEM of a T cell · NIAID (public domain)",
       title:"A Nobel Prize for taking the brakes off T cells",
       body:["T cells carry inhibitory receptors that temper their responses. James Allison (CTLA-4) and Tasuku Honjo (PD-1) showed that blocking these checkpoints unleashes T cells against tumours, winning the 2018 Nobel Prize in Physiology or Medicine."],
       insight:"<b>CTLA-4 acts early</b> in the lymph node on co-stimulation; <b>PD-1/PD-L1 acts late</b> in the tumour. Benefit tracks with tumour mutational burden, MSI-high status and PD-L1, and comes at the cost of immune-related adverse events." },
 
-    { fig:"2017", era:"CAR-T", img:"tcell-cancer.jpg", credit:"Killer T cells and a cancer cell · NIH (public domain)", flip:true,
+    { fig:"2017", era:"CAR-T", cat:"T cells", img:"tcell-cancer.jpg", credit:"Killer T cells and a cancer cell · NIH (public domain)",
       title:"Reprogramming a patient's own T cells to hunt cancer",
       body:["A chimeric antigen receptor fuses an antibody-derived scFv to CD3ζ and a co-stimulatory domain (CD28 or 4-1BB), redirecting a patient's T cells against a surface antigen such as CD19 or BCMA. The first CAR-T therapy was FDA-approved in 2017."],
       insight:"<b>The hard parts are now immunological engineering</b>: cytokine release syndrome and ICANS, antigen escape, and the solid-tumour wall — antigen heterogeneity and an immunosuppressive microenvironment — against a bespoke, autologous manufacturing process.",
       talk:{label:"Mitali Shah & Mekhla Singhania · Day 1", href:"../#program"} },
 
-    { fig:"2-in-1", era:"T-cell engagers", img:"tcr-mhc.jpg", credit:"TCR–peptide–MHC II complex · Wellcome Collection (CC0)",
+    { fig:"2-in-1", era:"T-cell engagers", cat:"T cells", img:"tcr-mhc.jpg", credit:"TCR–peptide–MHC II complex · Wellcome Collection (CC0)",
       title:"Antibodies that clamp a T cell onto a tumour",
       body:["A bispecific T-cell engager grips CD3 on a T cell with one arm and a tumour antigen with the other, forcing an immune synapse regardless of the T cell's own specificity. Blinatumomab (CD19×CD3) was approved in 2014."],
       insight:"<b>Format dictates pharmacology</b>: the Fc-free BiTE has a short half-life and needs continuous infusion, whereas newer Fc-bearing bispecifics last longer. Redirection bypasses MHC restriction entirely — potent, and a driver of cytokine release.",
       talk:{label:"Khamir Mehta · Day 2, 18:20", href:"../#program"} },
 
-    { fig:"~10<sup>11</sup>", era:"Neutrophils", img:"nets.jpg", credit:"MRSA caught by a neutrophil · NIAID/CDC (public domain)", flip:true,
+    { fig:"~10<sup>11</sup>", era:"Neutrophils", cat:"Innate & materials", img:"nets.jpg", credit:"MRSA caught by a neutrophil · NIAID/CDC (public domain)",
       title:"Made by the hundred billion, and they cast nets",
       body:["The marrow releases on the order of 10¹¹ neutrophils a day, most surviving under a day in circulation. In 2004 they were shown to expel webs of their own DNA — neutrophil extracellular traps — studded with histones and antimicrobial enzymes to ensnare microbes."],
       insight:"<b>NETosis is PAD4-dependent</b>: histone citrullination decondenses chromatin, which is extruded with myeloperoxidase and elastase. The same traps drive immunothrombosis, lupus autoimmunity and metastatic niche formation — a genuinely double-edged weapon.",
       talk:{label:"See the poster session", href:"../#posters"} },
 
-    { fig:"FBR", era:"Biomaterials", img:"giant-cell.jpg", credit:"Multinucleated giant cell · Wellcome Collection (CC0)",
+    { fig:"FBR", era:"Biomaterials", cat:"Innate & materials", img:"giant-cell.jpg", credit:"Multinucleated giant cell · Wellcome Collection (CC0)",
       title:"Why the body walls off almost everything you implant",
       body:["Seconds after implantation, serum proteins adsorb (the Vroman effect) and set the tone. Frustrated macrophages fuse into foreign-body giant cells, and fibroblasts lay down an avascular collagen capsule that can throttle a drug depot or blind a sensor."],
       insight:"<b>Immunoengineering reframes this as designable</b>: zwitterionic and hydrogel chemistries, implant geometry, and length scale (spheres >1.5 mm resist fibrosis) can steer the macrophage from an FBGC fate toward tolerance.",
       talk:{label:"Kaitlyn Sadtler · Day 1, 17:00", href:"../#program"} },
 
-    { fig:"1000s", era:"Antibody therapy", img:"fc-proteinA.jpg", credit:"Fc–protein A complex · Wellcome Collection (CC0)", flip:true,
+    { fig:"1000s", era:"Antibody therapy", cat:"Antibodies", img:"fc-proteinA.jpg", credit:"Fc–protein A complex · Wellcome Collection (CC0)",
       title:"One medicine, pooled from thousands of donors",
       body:["Intravenous immunoglobulin pools IgG from the plasma of thousands of donors per batch. First used to replace missing antibodies, it turned out to be broadly immunomodulatory, and is now standard in dozens of autoimmune and inflammatory diseases."],
       insight:"<b>Its mechanisms are still being parsed</b>: FcRn saturation that speeds pathogenic-IgG catabolism, anti-inflammatory sialylated Fc acting via DC-SIGN, idiotype-network neutralisation and complement scavenging — used in ITP, Kawasaki disease, CIDP and Guillain-Barré.",
       talk:{label:"Srini Kaveri · Day 2, 12:10", href:"../#program"} },
 
-    { fig:"2023", era:"mRNA", img:"virus.jpg", credit:"Cell infected with SARS-CoV-2 · NIAID (public domain)",
+    { fig:"2023", era:"mRNA", cat:"Origins & vaccines", img:"virus.jpg", credit:"Cell infected with SARS-CoV-2 · NIAID (public domain)",
       title:"The one-nucleotide fix that waited fifteen years",
       body:["In 2005 Katalin Karikó and Drew Weissman showed that replacing uridine with a modified base (later N1-methylpseudouridine) stopped injected mRNA from tripping innate RNA sensors. The paper drew little notice — until it underwrote the COVID-19 mRNA vaccines and the 2023 Nobel Prize."],
       insight:"<b>Two advances made it a platform</b>: nucleoside modification to evade TLR/RIG-I sensing, and lipid-nanoparticle delivery. The same chassis now carries personalised neoantigen cancer vaccines and self-amplifying RNA into the clinic.",
       talk:{label:"Bartika Ghoshal (PopVax) · Day 2, 14:30", href:"../#program"} },
 
-    { fig:"↓", era:"Immunosenescence", img:"thymus.jpg", credit:"Normal thymus histology · Wellcome Collection (CC0)", flip:true,
+    { fig:"↓", era:"Immunosenescence", cat:"T cells", img:"thymus.jpg", credit:"Normal thymus histology · Wellcome Collection (CC0)",
       title:"The organ that quietly closes as you age",
       body:["The thymus, where T cells are selected, begins involuting in childhood and is largely replaced by fat in later life. Thymic output and naïve-T-cell production fall, and the TCR repertoire contracts — a core reason vaccines protect older people less well."],
       insight:"<b>Measurable as declining TRECs</b> and shrinking repertoire diversity, this is a central axis of immunosenescence. Regenerative strategies — IL-7, sex-steroid ablation, engineered thymic tissue — aim to reopen the window.",
       talk:{label:"Janko Nikolich · Day 1, 09:30", href:"../#program"} },
   ];
 
-  var feed = document.getElementById("feed");
-  S.forEach(function (s) {
-    var art = document.createElement("article");
-    art.className = "story" + (s.flip ? " flip" : "");
-    var talk = s.talk ? '<a class="hear" href="' + s.talk.href + '">' + s.talk.label + ' <span class="ar">→</span></a>' : "";
-    art.innerHTML =
-      '<div class="fig-wrap">' +
-        '<img src="../assets/stories/' + s.img + '" alt="" loading="lazy" decoding="async" />' +
-        '<div class="credit label">' + s.credit + '</div>' +
-      '</div>' +
-      '<div class="body">' +
-        '<div class="overline"><span class="fig">' + s.fig + '</span><span class="era label">' + s.era + '</span></div>' +
-        '<h2>' + s.title + '</h2>' +
-        s.body.map(function (p) { return "<p>" + p + "</p>"; }).join("") +
-        '<div class="insight">' + s.insight + '</div>' +
-        talk +
-      '</div>';
-    feed.appendChild(art);
+  var CATS = ["All", "Origins & vaccines", "Antibodies", "T cells", "Innate & materials"];
+  var grid = document.getElementById("grid");
+  var chips = document.getElementById("chips");
+  var active = "All";
+
+  CATS.forEach(function (c) {
+    var b = document.createElement("button");
+    b.className = "chip"; b.type = "button"; b.textContent = c;
+    b.setAttribute("aria-pressed", c === active ? "true" : "false");
+    b.addEventListener("click", function () {
+      active = c;
+      [].forEach.call(chips.children, function (x) { x.setAttribute("aria-pressed", x === b ? "true" : "false"); });
+      applyFilter();
+    });
+    chips.appendChild(b);
+  });
+
+  S.forEach(function (s, i) {
+    var t = document.createElement("button");
+    t.className = "tile"; t.type = "button"; t.dataset.i = i; t.dataset.cat = s.cat;
+    t.setAttribute("aria-label", s.title);
+    t.innerHTML =
+      '<img src="../assets/stories/' + s.img + '" alt="" loading="lazy" decoding="async" />' +
+      '<span class="veil"></span>' +
+      '<span class="tx">' +
+        '<span class="fig">' + s.fig + '</span>' +
+        '<span class="tt">' + s.title + '</span>' +
+        '<span class="er label">' + s.era + '</span>' +
+      '</span>';
+    t.addEventListener("click", function () { open(i); });
+    grid.appendChild(t);
+  });
+
+  function applyFilter() {
+    [].forEach.call(grid.children, function (t) {
+      t.classList.toggle("hide", active !== "All" && t.dataset.cat !== active);
+    });
+  }
+
+  function visible() {
+    return [].filter.call(grid.children, function (t) { return !t.classList.contains("hide"); })
+             .map(function (t) { return +t.dataset.i; });
+  }
+
+  var dlg = document.getElementById("dlg");
+  var cur = 0;
+
+  function open(i) {
+    cur = i;
+    var s = S[i];
+    document.getElementById("dImg").src = "../assets/stories/" + s.img;
+    document.getElementById("dCredit").textContent = s.credit;
+    document.getElementById("dFig").innerHTML = s.fig;
+    document.getElementById("dEra").textContent = s.era;
+    document.getElementById("dTitle").textContent = s.title;
+    document.getElementById("dText").innerHTML = s.body.map(function (p) { return "<p>" + p + "</p>"; }).join("");
+    document.getElementById("dInsight").innerHTML = s.insight;
+    var talk = document.getElementById("dTalk");
+    if (s.talk) { talk.style.display = ""; talk.href = s.talk.href; talk.innerHTML = s.talk.label + " →"; }
+    else { talk.style.display = "none"; }
+
+    var v = visible(), at = v.indexOf(i);
+    document.getElementById("dPrev").disabled = at <= 0;
+    document.getElementById("dNext").disabled = at < 0 || at >= v.length - 1;
+    dlg.querySelector(".d-scroll").scrollTop = 0;
+    if (!dlg.open) dlg.showModal();
+  }
+
+  function step(d) {
+    var v = visible(), at = v.indexOf(cur);
+    if (at > -1 && v[at + d] !== undefined) open(v[at + d]);
+  }
+
+  document.getElementById("dPrev").addEventListener("click", function () { step(-1); });
+  document.getElementById("dNext").addEventListener("click", function () { step(1); });
+  document.getElementById("dClose").addEventListener("click", function () { dlg.close(); });
+  dlg.addEventListener("click", function (e) { if (e.target === dlg) dlg.close(); });
+  document.addEventListener("keydown", function (e) {
+    if (!dlg.open) return;
+    if (e.key === "ArrowRight") step(1);
+    if (e.key === "ArrowLeft") step(-1);
   });
 
   var CREDITS = [
