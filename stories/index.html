@@ -4,7 +4,7 @@
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 <title>Immunoengineering Summit 2026 · Stories</title>
-<meta name="description" content="Moments from the history and frontier of immunoengineering, told for a specialist audience and linked to the talks at the Immunoengineering Summit 2026." />
+<meta name="description" content="Episodes from the history of immunoengineering and from what people are working on now, for the Immunoengineering Summit 2026 at IISc Bengaluru." />
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400..700;1,9..144,400..600&family=Spectral:ital,wght@0,400;0,500;0,600;1,400&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
@@ -116,11 +116,11 @@
   .d-body h2 { font-family: "Fraunces", serif; font-weight: 600; font-size: 23px; line-height: 1.2; color: var(--display); margin: 13px 0 10px; }
   .d-body p { margin: 0 0 12px; color: var(--ink-soft); font-size: 16px; line-height: 1.62; }
   .insight {
-    font-family: "Inter", sans-serif; font-size: 14px; line-height: 1.5; color: var(--ink);
+    font-family: "Inter", sans-serif; font-size: 14px; line-height: 1.55; color: var(--ink);
     border-left: 3px solid var(--accent); background: rgba(23,143,136,.06);
-    padding: 11px 14px; border-radius: 0 8px 8px 0; margin: 2px 0 14px;
+    padding: 12px 14px; border-radius: 0 8px 8px 0; margin: 2px 0 14px;
   }
-  .insight b { color: var(--accent-deep); }
+  .insight .ih { display: block; font-size: 10.5px; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; color: var(--accent-deep); margin-bottom: 6px; }
   .hear {
     display: inline-block; font-family: "Inter", sans-serif; font-size: 12.5px; font-weight: 600;
     color: var(--accent-deep); background: rgba(23,143,136,.1); border-radius: 999px;
@@ -150,8 +150,8 @@
   <div class="hero-inner">
     <a class="back" href="../links/">← Links</a>
     <p class="kicker">Immunoengineering Summit 2026</p>
-    <h1>The field, told in <em>moments</em></h1>
-    <p class="lede">From a milkmaid's rash to engineered T cells and self-amplifying mRNA. Tap any tile to read the story — many run straight into a talk at this meeting.</p>
+    <h1>How the field <em>got here</em></h1>
+    <p class="lede">Some history, and some of what people are arguing about now. Tap a tile to read one. Several of them end up in a talk this week.</p>
   </div>
 </header>
 
@@ -174,7 +174,7 @@
       <div class="d-over"><span class="fig" id="dFig"></span><span class="era label" id="dEra"></span></div>
       <h2 id="dTitle"></h2>
       <div id="dText"></div>
-      <div class="insight" id="dInsight"></div>
+      <div class="insight"><span class="ih">Going deeper</span><span id="dInsight"></span></div>
       <a class="hear" id="dTalk" href="../#program"></a>
     </div>
   </div>
@@ -185,7 +185,7 @@
 </dialog>
 
 <footer>
-  <p class="foot-note">Written for a specialist audience. Facts are drawn from the established literature; dates mark first reports or regulatory milestones, which sometimes trail the underlying science by years. Every image on this page is in the public domain (Public Domain Mark or CC0) or is a US-Government public-domain work — chiefly the Wellcome Collection and the US National Institutes of Health / NIAID.</p>
+  <p class="foot-note">Written for people who already know the field. Dates mark a first report or an approval, which often lag the work behind them by years. Every image here is public domain or CC0, mostly from the Wellcome Collection and the US National Institutes of Health.</p>
   <details>
     <summary>Image credits &amp; licences</summary>
     <ul class="credits-list" id="credits"></ul>
@@ -195,82 +195,82 @@
 <script>
   var S = [
     { fig:"1796", era:"Vaccination", cat:"Origins & vaccines", img:"jenner-painting.jpg", credit:"Hillemacher, 1884 · Wellcome Collection (PD)",
-      title:"A milkmaid's rash became the first deliberate vaccine",
-      body:["Edward Jenner noticed that dairymaids who had caught cowpox were spared smallpox. In 1796 he inoculated eight-year-old James Phipps with cowpox, then challenged him with smallpox. The boy stayed well. The word <i>vaccine</i> traces to <i>vacca</i>, Latin for cow."],
-      insight:"<b>Mechanistically</b>, protection rests on cross-reactive immunity to conserved orthopoxvirus antigens. The modern vaccinia strain is genetically distinct from cowpox, and its true origin is still debated. Smallpox remains the only human disease ever eradicated — declared so in 1980." },
+      title:"A milkmaid's rash became the first vaccine",
+      body:["Edward Jenner noticed that dairymaids who caught cowpox did not go on to get smallpox. In 1796 he inoculated eight-year-old James Phipps with cowpox, waited, and then exposed him to smallpox. Phipps stayed well. The word vaccine comes from <i>vacca</i>, Latin for cow."],
+      insight:"Cowpox protects because orthopoxviruses share enough antigens for the response to carry across. Oddly, the vaccinia strain used for the next two centuries is not cowpox, and where it actually came from has never been settled. Smallpox remains the only human disease we have ever eradicated, declared gone in 1980." },
 
     { fig:"1891", era:"Cancer immunotherapy", cat:"Origins & vaccines", img:"macrophage.jpg", credit:"Colorized SEM · NIAID (public domain)",
-      title:"The surgeon who gave his patients a fever on purpose",
-      body:["New York surgeon William Coley saw a sarcoma regress after a patient survived a severe streptococcal skin infection. He began injecting cancer patients with bacteria, later with heat-killed mixtures — \"Coley's toxins.\" Some tumours shrank."],
-      insight:"<b>In today's language</b>, he was delivering PAMPs that drive innate activation — TLR engagement, IL-12 and IFN-γ — and occasionally an abscopal-like systemic response. The lineage runs directly to intratumoral TLR agonists and to BCG for bladder cancer." },
+      title:"The surgeon who infected his patients on purpose",
+      body:["William Coley, a surgeon in New York, watched a sarcoma shrink after his patient survived a severe streptococcal infection. He began injecting cancer patients with live bacteria, then with heat-killed preparations that became known as Coley's toxins. Some tumours did regress. Most of his colleagues thought he was reckless."],
+      insight:"What he had found, without the vocabulary for it, was crude innate activation: bacterial PAMPs driving TLR signalling, IL-12 and interferon-γ, now and then with effects at tumour sites he had not injected. BCG for bladder cancer and the intratumoral TLR agonists in trials today are his direct descendants." },
 
     { fig:"1890s", era:"Antivenom", cat:"Antibodies", img:"cobra.jpg", credit:"Watercolour, 1782 · Wellcome Collection (PD)",
-      title:"Antivenom is still, essentially, 1890s technology",
-      body:["Albert Calmette produced the first antivenom by immunising animals with sub-lethal venom doses and harvesting their antibodies. Most antivenoms are still polyclonal equine F(ab′)₂ or IgG, raised in horses. India carries the world's heaviest burden — on the order of 58,000 snakebite deaths a year, 2000–2019."],
-      insight:"<b>The open problems are immunological</b>: early anaphylaxis and serum sickness, weak neutralisation of small toxins, and poor coverage across species and geography. Recombinant human monoclonals and broadly-neutralising formats are the active frontier.",
+      title:"Antivenom has barely changed since the 1890s",
+      body:["Albert Calmette made the first antivenom by immunising animals with sub-lethal doses of venom and harvesting their serum. More than a century on, most antivenom is still polyclonal IgG or F(ab′)₂ raised in horses. India carries the heaviest burden anywhere: roughly 58,000 snakebite deaths a year between 2000 and 2019."],
+      insight:"The remaining problems are immunological rather than chemical. Patients react to foreign equine protein, anaphylaxis early and serum sickness later. Small toxins are neutralised poorly. A vial raised against one population of snakes may do little against the same species 500 km away. Recombinant human monoclonals are the obvious answer and are not here yet.",
       talk:{label:"Kartik Sunagar · Day 2, 14:50", href:"../#program"} },
 
     { fig:"1975", era:"Monoclonal antibodies", cat:"Antibodies", img:"antibody-fc.jpg", credit:"Fc molecular model · Wellcome Collection (CC0)",
-      title:"The breakthrough its inventors chose not to patent",
-      body:["Georges Köhler and César Milstein fused antibody-secreting B cells with immortal myeloma cells, creating hybridomas that make one defined antibody indefinitely. They declined to patent it; they shared the 1984 Nobel Prize with Niels Jerne."],
-      insight:"<b>The engineering since</b> runs murine → chimeric → humanised → fully human (phage display, transgenic mice), encoded in the <i>-ximab/-zumab/-umab</i> suffixes, plus Fc engineering to tune ADCC and FcRn-mediated half-life. Over a hundred are now approved." },
+      title:"The invention its authors refused to patent",
+      body:["Georges Köhler and César Milstein fused an antibody-producing B cell with a myeloma cell and got a hybridoma: an immortal line secreting a single antibody of known specificity. They chose not to patent it. In 1984 they shared the Nobel Prize with Niels Jerne."],
+      insight:"Everything since has been protein engineering. Mouse antibodies became chimeric, then humanised, then fully human by phage display and transgenic mice, which is what the -ximab, -zumab and -umab endings record. Fc engineering came later, tuning ADCC and the FcRn recycling that sets half-life. Well over a hundred are now approved." },
 
     { fig:"10<sup>13</sup>", era:"Repertoire", cat:"Antibodies", img:"bcell.jpg", credit:"Illustration · NIAID (public domain)",
-      title:"Your genome improvises antibodies it was never given",
-      body:["B and T cells assemble receptors by cutting and rejoining V, D and J gene segments (RAG1/2), then scattering random bases at the joints (TdT). Germinal-centre somatic hypermutation (AID) then refines the best binders."],
-      insight:"<b>The combinatorial plus junctional diversity</b> exceeds 10¹³ possible receptors — enough to recognise molecules that did not exist when you were born. Susumu Tonegawa won the 1987 Nobel Prize for uncovering the recombination." },
+      title:"Your genome improvises receptors it never stored",
+      body:["B and T cells build their receptors by cutting and rejoining V, D and J segments, a reaction run by RAG1 and RAG2. TdT scatters random bases across the joins. Later, in germinal centres, AID mutates the rearranged genes and the better binders are selected."],
+      insight:"Counting combinatorial and junctional diversity together, the possible repertoire runs past 10¹³. That is why you can raise an antibody against a molecule that did not exist when you were born. Susumu Tonegawa worked out the recombination and took the 1987 Nobel Prize for it." },
 
     { fig:"15 kDa", era:"Nanobodies", cat:"Antibodies", img:"llama.jpg", credit:"Muybridge, 1887 · Wellcome Collection (PD)",
-      title:"Camelids make antibodies a tenth the usual size",
-      body:["In 1993 a Brussels group reported that camels, llamas and alpacas make heavy-chain-only antibodies. Their isolated binding domain — the VHH, or nanobody — is about 15 kDa against ~150 kDa for a conventional IgG."],
-      insight:"<b>Their small, convex paratope</b> reaches cryptic epitopes — enzyme active sites, GPCR pockets — that bulky antibodies cannot, which also makes them prized crystallisation chaperones. Caplacizumab became the first approved nanobody drug in 2018–19.",
+      title:"Camels and llamas make antibodies a tenth the size",
+      body:["A group in Brussels reported in 1993 that camelids carry antibodies built from heavy chains alone. The business end is a single VHH domain weighing about 15 kDa. A conventional IgG weighs around 150."],
+      insight:"Because the paratope is small and often convex, a VHH reaches into places a Fab cannot: enzyme active sites, the clefts of GPCRs. Structural biologists use them as crystallisation chaperones for that reason. Caplacizumab, approved in 2018, was the first to reach the market.",
       talk:{label:"Leo Hanke · Day 2, 11:30", href:"../#program"} },
 
     { fig:"2018", era:"Checkpoint blockade", cat:"T cells", img:"tcell.jpg", credit:"Colorized SEM of a T cell · NIAID (public domain)",
-      title:"A Nobel Prize for taking the brakes off T cells",
-      body:["T cells carry inhibitory receptors that temper their responses. James Allison (CTLA-4) and Tasuku Honjo (PD-1) showed that blocking these checkpoints unleashes T cells against tumours, winning the 2018 Nobel Prize in Physiology or Medicine."],
-      insight:"<b>CTLA-4 acts early</b> in the lymph node on co-stimulation; <b>PD-1/PD-L1 acts late</b> in the tumour. Benefit tracks with tumour mutational burden, MSI-high status and PD-L1, and comes at the cost of immune-related adverse events." },
+      title:"A Nobel Prize for releasing the brakes",
+      body:["T cells carry receptors whose job is to shut a response down. James Allison worked on CTLA-4, Tasuku Honjo on PD-1, and both showed that blocking them lets T cells go after tumours. They shared the 2018 Nobel Prize in Physiology or Medicine."],
+      insight:"The two act at different points. CTLA-4 competes for co-stimulation early, in the lymph node. PD-1 and PD-L1 shut things down late, inside the tumour. Who responds tracks loosely with mutational burden, mismatch-repair status and PD-L1 staining, and the price of success is autoimmunity in a sizeable minority of patients." },
 
     { fig:"2017", era:"CAR-T", cat:"T cells", img:"tcell-cancer.jpg", credit:"Killer T cells and a cancer cell · NIH (public domain)",
-      title:"Reprogramming a patient's own T cells to hunt cancer",
-      body:["A chimeric antigen receptor fuses an antibody-derived scFv to CD3ζ and a co-stimulatory domain (CD28 or 4-1BB), redirecting a patient's T cells against a surface antigen such as CD19 or BCMA. The first CAR-T therapy was FDA-approved in 2017."],
-      insight:"<b>The hard parts are now immunological engineering</b>: cytokine release syndrome and ICANS, antigen escape, and the solid-tumour wall — antigen heterogeneity and an immunosuppressive microenvironment — against a bespoke, autologous manufacturing process.",
+      title:"Rebuilding a patient's T cells to hunt their cancer",
+      body:["A chimeric antigen receptor stitches an antibody fragment onto CD3ζ together with a co-stimulatory domain from CD28 or 4-1BB. Put it into a patient's own T cells and they will attack whatever that fragment binds, usually CD19 or BCMA. The first product was approved in the United States in 2017."],
+      insight:"What is left is almost all engineering. Cytokine release syndrome and neurotoxicity have to be managed, tumours escape by dropping the antigen, and solid tumours present heterogeneous targets inside a hostile microenvironment. All of it sits on a manufacturing process that makes one batch for one patient.",
       talk:{label:"Mitali Shah & Mekhla Singhania · Day 1", href:"../#program"} },
 
     { fig:"2-in-1", era:"T-cell engagers", cat:"T cells", img:"tcr-mhc.jpg", credit:"TCR–peptide–MHC II complex · Wellcome Collection (CC0)",
-      title:"Antibodies that clamp a T cell onto a tumour",
-      body:["A bispecific T-cell engager grips CD3 on a T cell with one arm and a tumour antigen with the other, forcing an immune synapse regardless of the T cell's own specificity. Blinatumomab (CD19×CD3) was approved in 2014."],
-      insight:"<b>Format dictates pharmacology</b>: the Fc-free BiTE has a short half-life and needs continuous infusion, whereas newer Fc-bearing bispecifics last longer. Redirection bypasses MHC restriction entirely — potent, and a driver of cytokine release.",
+      title:"An antibody that holds two cells together",
+      body:["A bispecific T-cell engager binds CD3 with one arm and a tumour antigen with the other, forcing a synapse between two cells that would otherwise ignore each other. The T cell's own specificity is irrelevant. Blinatumomab, which links CD19 to CD3, was approved in 2014."],
+      insight:"Format drives everything downstream. A BiTE has no Fc, clears in hours and has to be given by continuous infusion; the Fc-bearing bispecifics that followed last days. Because redirection skips MHC entirely it is powerful, and for the same reason it provokes cytokine release.",
       talk:{label:"Khamir Mehta · Day 2, 18:20", href:"../#program"} },
 
     { fig:"~10<sup>11</sup>", era:"Neutrophils", cat:"Innate & materials", img:"nets.jpg", credit:"MRSA caught by a neutrophil · NIAID/CDC (public domain)",
-      title:"Made by the hundred billion, and they cast nets",
-      body:["The marrow releases on the order of 10¹¹ neutrophils a day, most surviving under a day in circulation. In 2004 they were shown to expel webs of their own DNA — neutrophil extracellular traps — studded with histones and antimicrobial enzymes to ensnare microbes."],
-      insight:"<b>NETosis is PAD4-dependent</b>: histone citrullination decondenses chromatin, which is extruded with myeloperoxidase and elastase. The same traps drive immunothrombosis, lupus autoimmunity and metastatic niche formation — a genuinely double-edged weapon.",
+      title:"A hundred billion a day, and they throw nets",
+      body:["Marrow turns out something like 10¹¹ neutrophils every day, and most are gone within a day of reaching the blood. In 2004 they were found doing something stranger than phagocytosis: flinging out their own chromatin, studded with histones and granule enzymes, and catching bacteria in it."],
+      insight:"NETosis depends on PAD4, which citrullinates histones so chromatin can decondense and be extruded along with myeloperoxidase and elastase. The same structures turn up in immunothrombosis, in lupus and around metastatic deposits, which is why nobody is confident whether to block them or encourage them.",
       talk:{label:"See the poster session", href:"../#posters"} },
 
     { fig:"FBR", era:"Biomaterials", cat:"Innate & materials", img:"giant-cell.jpg", credit:"Multinucleated giant cell · Wellcome Collection (CC0)",
-      title:"Why the body walls off almost everything you implant",
-      body:["Seconds after implantation, serum proteins adsorb (the Vroman effect) and set the tone. Frustrated macrophages fuse into foreign-body giant cells, and fibroblasts lay down an avascular collagen capsule that can throttle a drug depot or blind a sensor."],
-      insight:"<b>Immunoengineering reframes this as designable</b>: zwitterionic and hydrogel chemistries, implant geometry, and length scale (spheres >1.5 mm resist fibrosis) can steer the macrophage from an FBGC fate toward tolerance.",
+      title:"Why the body walls off nearly everything you implant",
+      body:["Within seconds of implantation, serum proteins adsorb onto the surface and set the terms for everything after. Macrophages arrive, fail to engulf something orders of magnitude larger than themselves, and fuse into giant cells. Fibroblasts finish the job with a collagen capsule. That is how a drug depot stops releasing and a glucose sensor stops reading."],
+      insight:"The useful finding is that the response is addressable. Zwitterionic coatings, hydrogel chemistry, shape and plain size all change the outcome; spheres above roughly 1.5 mm across largely escape fibrosis. The aim is to send the macrophage somewhere other than fusion.",
       talk:{label:"Kaitlyn Sadtler · Day 1, 17:00", href:"../#program"} },
 
     { fig:"1000s", era:"Antibody therapy", cat:"Antibodies", img:"fc-proteinA.jpg", credit:"Fc–protein A complex · Wellcome Collection (CC0)",
       title:"One medicine, pooled from thousands of donors",
-      body:["Intravenous immunoglobulin pools IgG from the plasma of thousands of donors per batch. First used to replace missing antibodies, it turned out to be broadly immunomodulatory, and is now standard in dozens of autoimmune and inflammatory diseases."],
-      insight:"<b>Its mechanisms are still being parsed</b>: FcRn saturation that speeds pathogenic-IgG catabolism, anti-inflammatory sialylated Fc acting via DC-SIGN, idiotype-network neutralisation and complement scavenging — used in ITP, Kawasaki disease, CIDP and Guillain-Barré.",
+      body:["Intravenous immunoglobulin is IgG pooled from the plasma of thousands of donors per batch. It was introduced to replace missing antibody in immunodeficiency. Clinicians then noticed that higher doses calmed autoimmune disease, and it is now standard in ITP, Kawasaki disease, CIDP and Guillain-Barré."],
+      insight:"How it works is still argued over. Saturating FcRn speeds clearance of the patient's own pathogenic IgG. The small sialylated fraction appears to signal through DC-SIGN. Anti-idiotypes neutralise autoantibodies, and complement gets mopped up along the way. Probably all of these, in proportions that depend on the disease.",
       talk:{label:"Srini Kaveri · Day 2, 12:10", href:"../#program"} },
 
     { fig:"2023", era:"mRNA", cat:"Origins & vaccines", img:"virus.jpg", credit:"Cell infected with SARS-CoV-2 · NIAID (public domain)",
-      title:"The one-nucleotide fix that waited fifteen years",
-      body:["In 2005 Katalin Karikó and Drew Weissman showed that replacing uridine with a modified base (later N1-methylpseudouridine) stopped injected mRNA from tripping innate RNA sensors. The paper drew little notice — until it underwrote the COVID-19 mRNA vaccines and the 2023 Nobel Prize."],
-      insight:"<b>Two advances made it a platform</b>: nucleoside modification to evade TLR/RIG-I sensing, and lipid-nanoparticle delivery. The same chassis now carries personalised neoantigen cancer vaccines and self-amplifying RNA into the clinic.",
+      title:"The single-base change that sat unused for fifteen years",
+      body:["Katalin Karikó and Drew Weissman showed in 2005 that swapping uridine for a modified base stopped injected mRNA from tripping the innate sensors that would otherwise destroy it. The paper was not much noticed. Fifteen years later it sat underneath the COVID-19 vaccines, and in 2023 it won them the Nobel Prize."],
+      insight:"Two things turned mRNA into a platform. Nucleoside modification keeps TLRs and RIG-I quiet; lipid nanoparticles get the message into cells. The same pair now carry personalised neoantigen vaccines and self-amplifying constructs into trials.",
       talk:{label:"Bartika Ghoshal (PopVax) · Day 2, 14:30", href:"../#program"} },
 
     { fig:"↓", era:"Immunosenescence", cat:"T cells", img:"thymus.jpg", credit:"Normal thymus histology · Wellcome Collection (CC0)",
-      title:"The organ that quietly closes as you age",
-      body:["The thymus, where T cells are selected, begins involuting in childhood and is largely replaced by fat in later life. Thymic output and naïve-T-cell production fall, and the TCR repertoire contracts — a core reason vaccines protect older people less well."],
-      insight:"<b>Measurable as declining TRECs</b> and shrinking repertoire diversity, this is a central axis of immunosenescence. Regenerative strategies — IL-7, sex-steroid ablation, engineered thymic tissue — aim to reopen the window.",
+      title:"The organ that shuts down while you are still young",
+      body:["The thymus selects T cells, and it starts shrinking in childhood. By old age most of it is fat. Output of new naïve T cells falls, the receptor repertoire narrows, and responses to anything unfamiliar get worse. That is a large part of why vaccines protect older people less well."],
+      insight:"The decline shows up in TREC counts and in repertoire diversity, making it one of the better-defined parts of immunosenescence. Attempts to reverse it with IL-7, with sex-steroid ablation, or with engineered thymic tissue are serious, and all of them are early.",
       talk:{label:"Janko Nikolich · Day 1, 09:30", href:"../#program"} },
   ];
 
