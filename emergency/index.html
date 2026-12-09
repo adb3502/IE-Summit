@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Immunoengineering Summit 2026 · Emergency numbers</title>
+<meta name="description" content="IISc campus and Bengaluru emergency contact numbers for Immunoengineering Summit 2026 attendees." />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Roboto+Slab:wght@500;600&family=Open+Sans:wght@400;600;700&display=swap" rel="stylesheet" />
+<style>
+  :root {
+    --bg: #f1f9f8;
+    --surface: #ffffff;
+    --ink: #34303b;
+    --ink-display: #3C124D;
+    --muted: #6f6a78;
+    --line: rgba(60,18,77,.14);
+    --accent: #178f88;
+    --accent-deep: #0e6b66;
+    --alert: #b42318;
+    --alert-soft: #fdecea;
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; }
+  body { background: var(--bg); color: var(--ink); font-family: "Open Sans", system-ui, sans-serif; -webkit-font-smoothing: antialiased; }
+  main { max-width: 560px; margin: 0 auto; padding: 24px 16px 40px; }
+  a.back { color: var(--accent-deep); text-decoration: none; font-size: 14px; font-weight: 600; }
+  h1 { font-family: "Roboto Slab", Georgia, serif; font-weight: 600; color: var(--ink-display); font-size: 26px; margin: 20px 0 6px; }
+  .sub { font-size: 14px; color: var(--muted); margin: 0; line-height: 1.5; }
+  h2 { font-size: 12px; letter-spacing: .14em; text-transform: uppercase; color: var(--muted); font-weight: 600; margin: 28px 0 10px; }
+  ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; }
+  a.call {
+    display: flex; align-items: center; justify-content: space-between; gap: 12px;
+    padding: 14px 18px; min-height: 58px;
+    background: var(--surface); border: 1px solid var(--line); border-radius: 12px;
+    color: var(--ink); text-decoration: none;
+    transition: border-color .2s, box-shadow .2s;
+  }
+  a.call:hover, a.call:focus-visible { border-color: var(--accent); box-shadow: 0 10px 24px -16px rgba(60,18,77,.35); outline: none; }
+  .what { font-weight: 600; font-size: 15px; }
+  .num { font-weight: 700; font-size: 16px; color: var(--accent-deep); white-space: nowrap; font-variant-numeric: tabular-nums; display: flex; align-items: center; gap: 8px; }
+  .national a.call { background: var(--alert-soft); border-color: rgba(180,35,24,.25); }
+  .national .num { color: var(--alert); }
+  footer { margin-top: 28px; font-size: 12px; color: var(--muted); line-height: 1.6; }
+</style>
+</head>
+<body>
+<main>
+  <a class="back" href="../links/">← Links</a>
+  <h1>Emergency numbers</h1>
+  <p class="sub">Tap a number to call. Campus lines are answered by IISc services.</p>
+
+  <h2>On campus · IISc</h2>
+  <ul>
+    <li><a class="call" href="tel:+918022932225"><span class="what">IISc Security</span><span class="num">080 2293 2225</span></a></li>
+    <li><a class="call" href="tel:+918022934444"><span class="what">IISc ICU on wheels</span><span class="num">080 2293 4444</span></a></li>
+    <li><a class="call" href="tel:+918022932390"><span class="what">IISc Health Centre</span><span class="num">080 2293 2390</span></a></li>
+    <li><a class="call" href="tel:+918022935555"><span class="what">IISc Fire Emergency</span><span class="num">080 2293 5555</span></a></li>
+    <li><a class="call" href="tel:+918022933199"><span class="what">IISc OLSEH office</span><span class="num">080 2293 3199</span></a></li>
+    <li><a class="call" href="tel:+918022932298"><span class="what">Samadhan Office</span><span class="num">080 2293 2298</span></a></li>
+    <li><a class="call" href="tel:+918022932506"><span class="what">Snake Rescue Volunteer</span><span class="num">080 2293 2506</span></a></li>
+  </ul>
+
+  <h2>Nearby</h2>
+  <ul>
+    <li><a class="call" href="tel:+918022942526"><span class="what">Sadashivanagara Police</span><span class="num">080 2294 2526</span></a></li>
+    <li><a class="call" href="tel:+918022971544"><span class="what">Yeshwanthpur Fire Station</span><span class="num">080 2297 1544</span></a></li>
+  </ul>
+
+  <h2>City &amp; national</h2>
+  <ul class="national">
+    <li><a class="call" href="tel:112"><span class="what">Emergency (all services)</span><span class="num">112</span></a></li>
+    <li><a class="call" href="tel:100"><span class="what">Police</span><span class="num">100</span></a></li>
+    <li><a class="call" href="tel:101"><span class="what">Fire</span><span class="num">101</span></a></li>
+  </ul>
+
+  <footer>Numbers from the IISc campus emergency contact board.</footer>
+</main>
+</body>
+</html>
