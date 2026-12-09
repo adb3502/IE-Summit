@@ -1,0 +1,27 @@
+Image credits — Immunoengineering Summit 2026 "Stories" page
+Every image below is in the public domain (Public Domain Mark / CC0) or is a
+US-Government public-domain work. Format: file | description | source | licence | credit
+
+HISTORICAL & NATURE — Wellcome Collection
+gillray.jpg | "The Cow-Pock" — Jenner vaccinating patients who sprout cows. Coloured etching by J. Gillray, 1802. | https://wellcomecollection.org/works/ (Wellcome image akh8u9an) | Public Domain Mark | Wellcome Collection
+jenner-painting.jpg | Edward Jenner vaccinating a boy. Oil painting by E.-E. Hillemacher, 1884. | https://wellcomecollection.org/works/ (Wellcome image chsz86gd) | Public Domain Mark | Wellcome Collection
+jenner.jpg | Edward Jenner. Line engraving by A. M. Monsaldi after Northcote & Smith. | https://wellcomecollection.org/works/ (Wellcome image pvqqnbq5) | Public Domain Mark | Wellcome Collection
+calmette.jpg | Albert Calmette. Photograph. | https://wellcomecollection.org/works/ (Wellcome image n5v7ryn2) | Public Domain Mark | Wellcome Collection
+cobra.jpg | Indian cobra with 'spectacle' hood marking. Watercolour, 1782. | https://wellcomecollection.org/works/ (Wellcome image cc39cfrg) | Public Domain Mark | Wellcome Collection
+llama.jpg | A llama walking (motion study). Collotype after Eadweard Muybridge, 1887. Cropped. | https://wellcomecollection.org/works/ (Wellcome image hq53pykm) | Public Domain Mark | Wellcome Collection
+
+STRUCTURES & HISTOLOGY — Wellcome Collection (CC0)
+antibody-fc.jpg | Immunoglobulin Fc fragment, molecular model. | https://wellcomecollection.org/works/ (Wellcome image ytbvhcqe) | CC0 1.0 | Wellcome Collection
+fc-proteinA.jpg | Immunoglobulin Fc complexed with fragment B of protein A. | https://wellcomecollection.org/works/ (Wellcome image mdfxqz2c) | CC0 1.0 | Wellcome Collection
+tcr-mhc.jpg | T-cell receptor / peptide / MHC class II complex. | https://wellcomecollection.org/works/ (Wellcome image vu9ktuva) | CC0 1.0 | Wellcome Collection
+giant-cell.jpg | Multinucleated (foreign-body-type) giant cell, microscopy. | https://wellcomecollection.org/works/ (Wellcome image tx3t62wk) | CC0 1.0 | Wellcome Collection
+thymus.jpg | Normal thymus, histology. | https://wellcomecollection.org/works/ (Wellcome image wtp9s6z9) | CC0 1.0 | Wellcome Collection
+
+IMMUNE-CELL MICROGRAPHS & ILLUSTRATIONS — US Government (public domain)
+nets.jpg | Colorized SEM: MRSA bacteria (gold) enmeshed by a human neutrophil (red). | https://phil.cdc.gov/Details.aspx?pid=18125 | Public domain (produced by NIAID) | NIAID / CDC PHIL #18125
+tcell.jpg | Colorized SEM of a human CD4+ T cell. | https://www.eurekalert.org/multimedia/984217 | Public domain; no restrictions | NIAID
+tcell-cancer.jpg | Super-resolution image: killer T cells surrounding a cancer cell. | https://www.flickr.com/photos/nihgov/20673870162/ | Public Domain Mark | National Institutes of Health (NIH)
+macrophage.jpg | Colorized SEM of a macrophage. | https://www.eurekalert.org/multimedia/995701 | Public domain; no restrictions | NIAID
+bcell.jpg | Illustration: B cell with IgM B-cell receptors. | https://bioart.niaid.nih.gov/bioart/612 | Public domain | NIAID (NIH BioArt)
+virus.jpg | Colorized SEM of a cell heavily infected with SARS-CoV-2 (red). | https://www.eurekalert.org/multimedia/917538 | Public domain; no restrictions | NIAID
+dendritic.jpg | Illustration: dendritic cell. | https://bioart.niaid.nih.gov/bioart/112 | Public domain | NIAID (NIH BioArt)
